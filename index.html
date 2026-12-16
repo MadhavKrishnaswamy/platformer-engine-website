@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Platformer Engine</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             background-color: #b9ddf1;
@@ -13,42 +17,155 @@
         }
 
         main {
-            width: 80%;
-            max-width: 900px;
-            margin: 60px auto;
+            width: 92%;
+            max-width: 1000px;
+            margin: 40px auto 70px;
+        }
+
+        header {
             text-align: center;
         }
 
         h1 {
             font-size: 42px;
+            margin-bottom: 12px;
         }
 
         section {
-            margin-top: 50px;
+            margin-top: 36px;
+            padding: 24px;
+            background-color: #ffffff;
+            border-radius: 10px;
+        }
+
+        h2 {
+            margin-top: 0;
         }
 
         video {
+            display: block;
             width: 100%;
-            background-color: black;
+            background-color: #111111;
+        }
+
+        .screenshots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        figure {
+            margin: 0;
+        }
+
+        figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #777777;
+        }
+
+        figcaption {
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .diagram img {
+            max-width: 100%;
+        }
+
+        a {
+            color: #075a92;
+        }
+
+        .download-link {
+            display: inline-block;
+            padding: 12px 18px;
+            background-color: #075a92;
+            color: #ffffff;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .download-link:hover {
+            background-color: #06436c;
         }
     </style>
 </head>
 <body>
     <main>
-        <h1>Platformer Engine</h1>
-
-        <p>
-            A 2D platformer engine with a level editor,
-            level sequencer, and playable game (By Madhav Krishnaswamy).
-        </p>
+        <header>
+            <h1>Platformer Engine</h1>
+            <p>
+                A 2D platformer engine with a level editor, level sequencer,
+                and playable game by Madhav Krishnaswamy.
+            </p>
+        </header>
 
         <section>
-            <h2>30-second progress video</h2>
-
-            <video controls>
-                <source src="media/progress-video.mp4" type="video/mp4">
+            <h2>Final Project Video</h2>
+            <video controls preload="metadata">
+                <source src="media/final-video.mp4" type="video/mp4">
                 Your browser does not support video playback.
             </video>
+        </section>
+
+        <section>
+            <h2>Game Screenshots</h2>
+            <div class="screenshots">
+                <figure>
+                    <img src="media/sample1-gameplay.png" alt="Gameplay in sample level 1">
+                    <figcaption>Sample Level 1</figcaption>
+                </figure>
+                <figure>
+                    <img src="media/sample2-gameplay.png" alt="Gameplay in sample level 2">
+                    <figcaption>Sample Level 2</figcaption>
+                </figure>
+                <figure>
+                    <img src="media/sample3-gameplay.png" alt="Gameplay in sample level 3">
+                    <figcaption>Sample Level 3</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <h2>Engine Documentation</h2>
+            <p>
+                <a href="docs/index.html">View the generated engine documentation</a>
+            </p>
+        </section>
+
+        <section>
+            <h2>Engine Architecture</h2>
+            <figure class="diagram">
+                <a href="media/ArchitectureDiagram.pdf">
+                    <img src="media/ArchitectureDiagram.png"
+                         alt="Architecture diagram showing the editor, sequencer, data files, and game runtime">
+                </a>
+                <figcaption>
+                    Select the diagram to open the full PDF.
+                </figcaption>
+            </figure>
+        </section>
+
+        <section>
+            <h2>Linux Build</h2>
+            <p>Download the compiled Linux game and its required data files.</p>
+            <a class="download-link"
+               href="downloads/platformer-engine-linux.zip"
+               download>
+                Download Linux Build
+            </a>
+        </section>
+
+        <section>
+            <h2>Post Mortem</h2>
+            <p>
+                text
+            </p>
+            <p>
+                more text
+            </p>
         </section>
     </main>
 </body>
